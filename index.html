@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SEZER EARN">
+<meta name="theme-color" content="#0a0c10">
+<title>SEZER EARN</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#090c12;
+color:white;
+font-family:-apple-system,Arial,sans-serif;
+padding:22px 18px 90px;
+max-width:650px;
+margin:auto;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:24px;
+}
+.logo{
+font-size:23px;
+font-weight:900;
+letter-spacing:1px;
+}
+.gold{color:#ffd166}
+.badge{
+background:#19251f;
+color:#65e69e;
+padding:8px 12px;
+border-radius:20px;
+font-size:12px;
+}
+.card{
+background:linear-gradient(135deg,#302815,#111722);
+border:1px solid #65512a;
+border-radius:25px;
+padding:24px;
+text-align:center;
+box-shadow:0 10px 30px #0005;
+}
+.balance{
+font-size:46px;
+font-weight:800;
+color:#ffcf63;
+margin:18px 0;
+direction:ltr;
+}
+.small{font-size:13px;color:#acb6c8;line-height:1.8}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:18px 0;
+}
+.box{
+background:#151b26;
+padding:18px;
+border-radius:18px;
+text-align:center;
+border:1px solid #ffffff0c;
+}
+.number{
+font-size:23px;
+font-weight:800;
+color:#64e9a1;
+margin-top:10px;
+direction:ltr;
+}
+.progress{
+background:#303441;
+height:11px;
+border-radius:20px;
+overflow:hidden;
+margin:14px 0;
+}
+#bar{
+height:100%;
+background:linear-gradient(90deg,#ff9c23,#ffe49c);
+width:0%;
+border-radius:20px;
+transition:width .4s;
+}
+button,a{
+display:block;
+width:100%;
+padding:16px;
+border-radius:15px;
+font-size:16px;
+font-weight:700;
+border:none;
+text-decoration:none;
+text-align:center;
+cursor:pointer;
+font-family:inherit;
+}
+button:active,a:active{transform:scale(.97)}
+.primary{
+background:linear-gradient(110deg,#ffb82e,#ffe29a);
+color:#191306;
+}
+.secondary{
+background:#192231;
+color:white;
+margin-top:10px;
+}
+h3{margin-top:27px}
+.platform{
+background:#151b26;
+color:white;
+margin-bottom:12px;
+text-align:right;
+border:1px solid #252e3e;
+}
+.platform span{
+display:block;
+font-size:12px;
+margin-top:7px;
+color:#aab5c9;
+font-weight:400;
+}
+.notice{
+background:#282315;
+padding:15px;
+border-radius:14px;
+font-size:13px;
+color:#ebcf89;
+line-height:1.8;
+margin-top:20px;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+background:#111722f5;
+border-top:1px solid #ffffff15;
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+backdrop-filter:blur(18px);
+}
+nav button{
+background:none;
+color:#c1cada;
+font-size:12px;
+padding:10px 2px;
+}
+nav b{
+display:block;
+font-size:23px;
+margin-bottom:5px;
+}
+.page{display:none}
+.active{display:block}
+input{
+width:100%;
+padding:15px;
+font-size:16px;
+background:#171f2d;
+color:white;
+border:1px solid #344055;
+border-radius:12px;
+margin:8px 0 16px;
+}
+.record{
+background:#151b26;
+padding:16px;
+border-radius:14px;
+margin-bottom:12px;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+footer{
+text-align:center;
+font-size:11px;
+color:#778297;
+margin-top:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo" dir="ltr">
+💎 SEZER <span class="gold">EARN</span>
+</div>
+<div class="badge">🇱🇾 ليبيا</div>
+</header>
+
+<section id="home" class="page active">
+<h2>أهلاً بيك 👋</h2>
+<p class="small">تابع شغلك وحقق أهدافك اليومية</p>
+
+<div class="card">
+<div>إجمالي الأرباح المسجلة</div>
+<div class="balance" id="total">$0.00</div>
+<div class="small">بالدولار الأمريكي USD</div>
+</div>
+
+<div class="stats">
+<div class="box">
+💵 أرباح اليوم
+<div class="number" id="daily">$0.00</div>
+</div>
+<div class="box">
+✅ العمليات المسجلة
+<div class="number" id="count">0</div>
+</div>
+</div>
+
+<div class="box">
+🎯 الهدف اليومي
+<strong class="gold" id="goalText">$5</strong>
+<div class="progress"><div id="bar"></div></div>
+<div id="percent">0%</div>
+</div>
+
+<br>
+<button class="primary" onclick="show('tasks')">
+🚀 استكشف المهام
+</button>
+<button class="secondary" onclick="show('earn')">
+💵 تسجيل أرباح
+</button>
+
+<div class="notice">
+هذا التطبيق يساعدك على تنظيم أرباحك.
+المهام والدفع يتمان من خلال منصات خارجية،
+والأرباح المسجلة ليست رصيداً قابلاً للسحب من هنا.
+</div>
+</section>
+
+<section id="tasks" class="page">
+<h2>📋 منصات المهام</h2>
+<p class="small">
+اختر منصة وتأكد من قبول ليبيا ووسيلة السحب قبل بدء العمل.
+</p>
+
+<a class="platform" href="https://sproutgigs.com"
+target="_blank" rel="noopener">
+🟢 SproutGigs ↗
+<span>مهام إلكترونية مصغرة</span>
+</a>
+
+<a class="platform" href="https://www.microworkers.com"
+target="_blank" rel="noopener">
+🔵 Microworkers ↗
+<span>أعمال ومهام بسيطة</span>
+</a>
+
+<a class="platform" href="https://www.clickworker.com"
+target="_blank" rel="noopener">
+🟠 Clickworker ↗
+<span>جمع وتصنيف البيانات</span>
+</a>
+
+<a class="platform" href="https://toloka.ai"
+target="_blank" rel="noopener">
+🟡 Toloka ↗
+<span>مهام مرتبطة بالذكاء الاصطناعي</span>
+</a>
+
+<div class="notice">
+⚠️ لا تدفع أي مبلغ للحصول على المهام،
+ولا تشارك كلمات استرداد محفظتك أو كلمات السر.
+توفر المهام ووسائل الدفع غير مضمون.
+</div>
+</section>
+
+<section id="earn" class="page">
+<h2>💵 تسجيل الأرباح</h2>
+<div class="box">
+<label for="source">اسم المنصة</label>
+<input id="source" maxlength="60"
+placeholder="مثال: Clickworker">
+<label for="amount">المبلغ بالدولار</label>
+<input id="amount" inputmode="decimal"
+placeholder="0.00">
+<button class="primary" onclick="addMoney()">
+حفظ العملية
+</button>
+</div>
+
+<h3>📊 سجل الأرباح</h3>
+<div id="history"></div>
+</section>
+
+<section id="settings" class="page">
+<h2>⚙️ الإعدادات</h2>
+<div class="box">
+<label for="goal">الهدف اليومي بالدولار</label>
+<input id="goal" inputmode="decimal">
+<button class="primary" onclick="setGoal()">
+حفظ الهدف
+</button>
+</div>
+
+<h3>💳 معلومات السحب</h3>
+<div class="box small">
+السحب يتم من حسابك في منصة العمل الأصلية.
+تأكد من الحد الأدنى للسحب والرسوم
+وتوفر وسيلة الدفع في ليبيا.
+</div>
+
+<h3>🔒 الخصوصية</h3>
+<div class="box small">
+بيانات الأرباح محفوظة محلياً على جهازك.
+مسح بيانات الموقع قد يؤدي إلى فقدانها.
+</div>
+
+<button class="secondary" onclick="clearData()">
+🗑️ مسح سجل الأرباح
+</button>
+</section>
+
+<footer>SEZER EARN • V1.0 • LIBYA</footer>
+
+<nav>
+<button onclick="show('home')">
+<b>🏠</b>الرئيسية
+</button>
+<button onclick="show('tasks')">
+<b>📋</b>المهام
+</button>
+<button onclick="show('earn')">
+<b>💰</b>الأرباح
+</button>
+<button onclick="show('settings')">
+<b>⚙️</b>الإعدادات
+</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id)
+const key="sezerEarnV1"
+let data={goal:5,items:[]}
+
+try{
+const saved=localStorage.getItem(key)
+if(saved)data=JSON.parse(saved)
+}catch(e){
+alert("تعذر قراءة البيانات المحفوظة")
+}
+
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify(data))
+return true
+}catch(e){
+alert("تعذر حفظ البيانات على الجهاز")
+return false
+}
+}
+
+function dateKey(){
+let d=new Date()
+return d.getFullYear()+"-"+
+(d.getMonth()+1)+"-"+d.getDate()
+}
+
+function money(n){
+return "$"+n.toFixed(2)
+}
+
+function parseAmount(value){
+return Number(value.trim()
+.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+.replace(/[٫,]/g,"."))
+}
+
+function show(id){
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"))
+$(id).classList.add("active")
+window.scrollTo(0,0)
+render()
+}
+
+function render(){
+let total=data.items.reduce(
+(s,e)=>s+e.amount,0)
+
+let daily=data.items
+.filter(e=>e.date===dateKey())
+.reduce((s,e)=>s+e.amount,0)
+
+$("total").textContent=money(total)
+$("daily").textContent=money(daily)
+$("count").textContent=data.items.length
+$("goalText").textContent=money(data.goal)
+$("goal").value=data.goal
+
+let percent=Math.min(100,
+Math.floor(daily/data.goal*100))
+
+$("bar").style.width=percent+"%"
+$("percent").textContent=percent+"%"
+
+let history=$("history")
+history.replaceChildren()
+
+if(!data.items.length){
+history.textContent="لا توجد أرباح مسجلة بعد"
+}
+
+data.items.slice().reverse().forEach(e=>{
+let item=document.createElement("div")
+item.className="record"
+
+let name=document.createElement("strong")
+name.textContent=e.name
+
+let value=document.createElement("div")
+value.className="number"
+value.textContent=money(e.amount)
+
+let date=document.createElement("div")
+date.className="small"
+date.textContent=e.date
+
+item.append(name,value,date)
+history.appendChild(item)
+})
+}
+
+function addMoney(){
+let name=$("source").value.trim()
+let amount=parseAmount($("amount").value)
+
+if(!name||!Number.isFinite(amount)||amount<0.01){
+alert("اكتب اسم المنصة ومبلغ صحيح")
+return
+}
+
+data.items.push({
+name:name,
+amount:Math.round(amount*100)/100,
+date:dateKey()
+})
+
+if(!save()){
+data.items.pop()
+return
+}
+
+$("source").value=""
+$("amount").value=""
+render()
+alert("تم تسجيل العملية بنجاح")
+}
+
+function setGoal(){
+let n=parseAmount($("goal").value)
+if(!Number.isFinite(n)||n<0.01){
+alert("الهدف غير صحيح")
+return
+}
+let old=data.goal
+data.goal=n
+if(!save()){
+data.goal=old
+return
+}
+show("home")
+}
+
+function clearData(){
+if(confirm("متأكد من حذف سجل الأرباح؟")){
+let old=data.items
+data.items=[]
+if(!save())data.items=old
+render()
+}
+}
+
+render()
+</script>
+</body>
+</html>
