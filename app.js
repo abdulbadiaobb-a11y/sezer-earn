@@ -351,3 +351,77 @@ if (typeof db !== "undefined" && db) {
 }
 
 })();
+// TERA BRAND UPDATE
+(() => {
+
+document.title = "TERA | تيرا";
+
+const logo =
+document.querySelector(".logo") ||
+document.querySelector("h1");
+
+if (logo) {
+
+logo.innerHTML = `
+<span style="color:#ffffff">TE</span><span
+style="color:#ffce63">RA</span>
+`;
+
+logo.style.fontSize = "48px";
+logo.style.fontWeight = "900";
+logo.style.letterSpacing = "5px";
+logo.style.direction = "ltr";
+logo.style.textAlign = "center";
+logo.style.height = "auto";
+logo.style.width = "auto";
+
+}
+
+document.querySelectorAll(
+"div,span,p,footer,h2"
+).forEach(el => {
+
+const text = el.textContent.trim();
+
+if (
+el.children.length === 0 &&
+text === "💎"
+) {
+el.style.display = "none";
+}
+
+if (
+el.children.length === 0 &&
+text.includes("منصة الخدمات والمهام الليبية")
+) {
+el.textContent =
+"🇱🇾 تيرا — فرصتك تبدأ هنا";
+}
+
+if (
+el.children.length === 0 &&
+text.includes("SEZER EARN")
+) {
+el.textContent =
+"TERA © 2026 — LIBYA";
+}
+
+if (
+el.children.length === 0 &&
+text.includes("مرحباً بيك")
+) {
+el.textContent =
+"مرحباً بيك في تيرا 👑";
+}
+
+});
+
+const footer =
+document.querySelector("footer");
+
+if (footer) {
+footer.textContent =
+"TERA © 2026 — LIBYA";
+}
+
+})();
