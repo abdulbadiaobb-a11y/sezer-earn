@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SEZER EARN V2</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#090d16;
+color:white;
+font-family:-apple-system,Arial,sans-serif;
+min-height:100vh;
+padding:25px 20px;
+}
+
+main{
+max-width:480px;
+margin:35px auto;
+}
+
+.logo{
+font-size:32px;
+font-weight:900;
+text-align:center;
+letter-spacing:2px;
+direction:ltr;
+}
+
+.gold{color:#ffce63}
+
+.diamond{
+font-size:65px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.subtitle{
+color:#98a6bd;
+font-size:14px;
+text-align:center;
+margin:15px 0 30px;
+}
+
+.card{
+padding:24px;
+background:linear-gradient(145deg,#192131,#101622);
+border:1px solid #343c49;
+border-radius:25px;
+box-shadow:0 15px 45px #0005;
+}
+
+h2{
+font-size:23px;
+margin-top:0;
+}
+
+label{
+display:block;
+font-size:14px;
+margin-bottom:9px;
+color:#cbd5e1;
+}
+
+input{
+width:100%;
+padding:16px;
+background:#0b111d;
+border:1px solid #344057;
+color:white;
+border-radius:14px;
+font-size:16px;
+margin-bottom:18px;
+outline:none;
+direction:ltr;
+}
+
+input:focus{
+border-color:#ffce63
+}
+
+button{
+width:100%;
+border:0;
+padding:16px;
+border-radius:14px;
+margin-top:12px;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+font-family:inherit;
+}
+
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5}
+
+.primary{
+background:linear-gradient(120deg,#ffb82c,#ffe39f);
+color:#171006;
+}
+
+.secondary{
+background:#253147;
+color:white;
+}
+
+.logout{
+background:#48212b;
+color:#ff9aa8;
+}
+
+#message{
+text-align:center;
+line-height:1.8;
+color:#ffcf75;
+font-size:14px;
+margin-top:15px;
+overflow-wrap:anywhere;
+}
+
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+
+.feature{
+background:#141c2b;
+padding:18px 8px;
+border-radius:16px;
+text-align:center;
+font-size:14px;
+}
+
+.feature b{
+display:block;
+font-size:28px;
+margin-bottom:8px;
+}
+
+footer{
+text-align:center;
+font-size:12px;
+color:#8190a7;
+margin-top:30px;
+}
+
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="diamond">💎</div>
+
+<div class="logo">
+SEZER <span class="gold">EARN</span>
+</div>
+
+<div class="subtitle">
+🇱🇾 منصة الخدمات والمهام الليبية • V2
+</div>
+
+<section id="auth" class="card">
+
+<h2>أهلاً بيك 👋</h2>
+
+<label for="email">البريد الإلكتروني</label>
+
+<input id="email" type="email"
+autocomplete="email"
+placeholder="example@gmail.com">
+
+<label for="password">كلمة المرور</label>
+
+<input id="password" type="password"
+autocomplete="current-password"
+placeholder="••••••••">
+
+<button class="primary" id="login">
+تسجيل الدخول
+</button>
+
+<button class="secondary" id="register">
+إنشاء حساب جديد
+</button>
+
+</section>
+
+<section id="dashboard" class="card" hidden>
+
+<h2>مرحباً بيك 💎</h2>
+
+<p id="userEmail"></p>
+
+<p style="color:#69e9ae">
+✅ تم تسجيل الدخول
+</p>
+
+<div class="features">
+
+<div class="feature">
+<b>📋</b>
+المهام
+</div>
+
+<div class="feature">
+<b>➕</b>
+نشر مهمة
+</div>
+
+<div class="feature">
+<b>💰</b>
+الأرباح
+</div>
+
+<div class="feature">
+<b>👤</b>
+حسابي
+</div>
+
+</div>
+
+<p style="color:#9eabc1;font-size:13px">
+أقسام المهام قيد التطوير
+</p>
+
+<button class="logout" id="logout">
+تسجيل الخروج
+</button>
+
+</section>
+
+<div id="message" role="status"></div>
+
+<footer>
+SEZER EARN © 2026 — LIBYA
+</footer>
+
+</main>
+
+<script>
+const PROJECT_URL = "https://slwhbuyqxflrmtzyeicg.supabase.co";
+
+const PUBLIC_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsd2hidXlxeGZscm10enllaWNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MzczMTgsImV4cCI6MjExMzIxMzMxOH0.29GEWvRmePTWKrXJBYcR58UXqUblS-GsYakllnAI5AU";
+
+const $ = id => document.getElementById(id);
+
+let db;
+
+function message(text){
+  $("message").textContent = text;
+}
+
+function lock(value){
+  $("login").disabled = value;
+  $("register").disabled = value;
+}
+
+function showUser(session){
+  const user = session?.user;
+
+  $("auth").hidden = !!user;
+  $("dashboard").hidden = !user;
+
+  $("userEmail").textContent =
+    user?.email || "";
+
+  $("password").value = "";
+}
+
+async function account(mode){
+  if(!db){
+    message("تحقق من إعدادات ربط قاعدة البيانات");
+    return;
+  }
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if(!email || !$("email").checkValidity()){
+    message("اكتب بريد إلكتروني صحيح");
+    return;
+  }
+
+  if(password.length < 8){
+    message("كلمة المرور 8 خانات على الأقل");
+    return;
+  }
+
+  lock(true);
+  message("جاري الاتصال...");
+
+  try{
+    let result;
+
+    if(mode === "register"){
+      result = await db.auth.signUp({
+        email,
+        password,
+        options:{
+          emailRedirectTo:
+            location.origin + location.pathname
+        }
+      });
+    }else{
+      result = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if(result.error){
+      message(result.error.message);
+      return;
+    }
+
+    if(result.data.session){
+      showUser(result.data.session);
+      message("");
+    }else{
+      message("راجع بريدك الإلكتروني لتأكيد الحساب");
+    }
+
+  }catch(error){
+    message("تعذر الاتصال، تحقق من الإنترنت والإعدادات");
+  }finally{
+    lock(false);
+  }
+}
+
+$("login").onclick = ()=>account("login");
+
+$("register").onclick = ()=>account("register");
+
+$("logout").onclick = async ()=>{
+  if(!db)return;
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    message("تعذر تسجيل الخروج");
+    return;
+  }
+
+  showUser(null);
+  message("تم تسجيل الخروج");
+};
+
+async function init(){
+  try{
+
+    if(PROJECT_URL === "YOUR_PROJECT_URL" ||
+       PUBLIC_KEY === "YOUR_ANON_KEY"){
+      message("لم يتم إعداد الاتصال بقاعدة البيانات بعد");
+      return;
+    }
+
+    db = window.supabase.createClient(
+      PROJECT_URL,
+      PUBLIC_KEY
+    );
+
+    db.auth.onAuthStateChange((event,session)=>{
+      showUser(session);
+    });
+
+    const {data,error} = await db.auth.getSession();
+
+    if(error)throw error;
+
+    showUser(data.session);
+
+  }catch(error){
+    message("راجع رابط المشروع والمفتاح العام");
+  }
+}
+
+init();
+</script>
+</body>
+</html>
